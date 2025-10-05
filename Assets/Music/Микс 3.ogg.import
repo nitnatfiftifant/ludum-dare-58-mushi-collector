@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://g6lo4dy15vsu"
+path="res://.godot/imported/Микс 3.ogg-6d096cb6dcb13336022eb1fa141e863e.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Music/Микс 3.ogg"
+dest_files=["res://.godot/imported/Микс 3.ogg-6d096cb6dcb13336022eb1fa141e863e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctipmqm8ycj3g"]
+
+[ext_resource type="Script" uid="uid://7tm71tr5l4c" path="res://UI/icon.gd" id="1_mg54c"]
+[ext_resource type="Texture2D" uid="uid://ca2p3tarvt7h0" path="res://icon.svg" id="1_ri8ja"]
+
+[node name="Icon" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+script = ExtResource("1_mg54c")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 2
+texture = ExtResource("1_ri8ja")
+expand_mode = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

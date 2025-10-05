@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://donpia7p24wuc"]
+
+[ext_resource type="Texture2D" uid="uid://ceac7gfna4lko" path="res://Player/gradient_circle.png" id="1_c16ma"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.1
+alpha_antialiasing_mode = 0
+blend_mode = 1
+shading_mode = 0
+disable_ambient_light = true
+disable_fog = true
+disable_specular_occlusion = true
+albedo_color = Color(1, 1, 1, 0)
+albedo_texture = ExtResource("1_c16ma")
+uv1_offset = Vector3(0.5, 0.5, 0)
+uv1_triplanar = true
+stencil_mode = 3
+stencil_flags = 2
+stencil_compare = 2
+stencil_reference = 10

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://cevxjpkld17x"]
+
+[ext_resource type="Texture2D" uid="uid://c1t0aashoijv5" path="res://Materials/Walls/tiles.tres" id="1_qatpy"]
+
+[resource]
+albedo_texture = ExtResource("1_qatpy")
+uv1_scale = Vector3(5, 5, 5)
+uv1_triplanar = true
+stencil_mode = 3
+stencil_flags = 2

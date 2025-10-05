@@ -1,0 +1,118 @@
+[gd_scene load_steps=15 format=3 uid="uid://8c3jbiy1fdif"]
+
+[ext_resource type="Script" uid="uid://db3opgnrceqpf" path="res://Mushi/muschi.gd" id="1_pr4uc"]
+[ext_resource type="Texture2D" uid="uid://e7qaol2rqxmy" path="res://Assets/Sprites/1.PNG" id="2_552lc"]
+[ext_resource type="Script" uid="uid://balmjyeyo6x51" path="res://DataMushi/DataMushi.gd" id="2_w6ev8"]
+[ext_resource type="AudioStream" uid="uid://flui8thc3cyl" path="res://Assets/MushiBells/MushiBell1.ogg" id="4_x76yv"]
+[ext_resource type="AudioStream" uid="uid://dy7bud1flhs67" path="res://Assets/MushiBells/MushiBell2.ogg" id="5_552lc"]
+[ext_resource type="AudioStream" uid="uid://ckq4up5p4hysl" path="res://Assets/MushiBells/MushiBell3.ogg" id="6_28eki"]
+[ext_resource type="AudioStream" uid="uid://bv05184do1aq" path="res://Assets/MushiBells/MushiBell4.ogg" id="7_tkwlo"]
+
+[sub_resource type="Resource" id="Resource_4u8y1"]
+script = ExtResource("2_w6ev8")
+description = "Ну обычный муши, чё сказать"
+icon = ExtResource("2_552lc")
+metadata/_custom_type_script = "uid://balmjyeyo6x51"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o6mkr"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("2_552lc")
+albedo_texture_force_srgb = true
+billboard_mode = 1
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 2
+stencil_reference = 10
+
+[sub_resource type="QuadMesh" id="QuadMesh_4u8y1"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qmtf6"]
+
+[sub_resource type="Animation" id="Animation_552lc"]
+resource_name = "Pulse"
+loop_mode = 2
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:mesh:size:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.8, -0.25, 0.125, 0.25, -0.125, 1.2, -0.125, 0.125, 0.125, -0.125, 0.8, -0.25, 0.125, 0.25, -0.125),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D:mesh:size:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.8, -0.25, 0.125, 0.25, -0.125, 1.2, -0.125, 0.125, 0.125, -0.125, 0.8, -0.25, 0.125, 0.25, -0.125),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+
+[sub_resource type="Animation" id="Animation_28eki"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:mesh:size:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D:mesh:size:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tkwlo"]
+_data = {
+&"Pulse": SubResource("Animation_552lc"),
+&"RESET": SubResource("Animation_28eki")
+}
+
+[node name="Muschi" type="Area3D"]
+script = ExtResource("1_pr4uc")
+data_mushi = SubResource("Resource_4u8y1")
+sounds = Array[AudioStreamOggVorbis]([ExtResource("4_x76yv"), ExtResource("5_552lc"), ExtResource("6_28eki"), ExtResource("7_tkwlo")])
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_o6mkr")
+mesh = SubResource("QuadMesh_4u8y1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_qmtf6")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("7_tkwlo")
+autoplay = true
+max_distance = 15.0
+parameters/looping = false
+
+[node name="SoundTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_tkwlo")
+}
+autoplay = "Pulse"
+speed_scale = 0.5
+
+[connection signal="finished" from="AudioStreamPlayer3D" to="." method="_on_audio_stream_player_3d_finished"]

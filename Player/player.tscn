@@ -1,0 +1,437 @@
+[gd_scene load_steps=22 format=3 uid="uid://dg02j1er37swn"]
+
+[ext_resource type="Script" uid="uid://ciejdjal05gw4" path="res://Player/player.gd" id="1_l8h54"]
+[ext_resource type="Script" uid="uid://jfexltyj3d6r" path="res://Player/pause_menu.gd" id="2_4ntmi"]
+[ext_resource type="Script" uid="uid://dpkjnlmjb3fvf" path="res://Player/ui.gd" id="2_btcbx"]
+[ext_resource type="Material" uid="uid://donpia7p24wuc" path="res://Player/ScannerMaterial.tres" id="2_fhl08"]
+[ext_resource type="Script" uid="uid://choht1njxdfks" path="res://Player/collections_panel.gd" id="5_k53q1"]
+[ext_resource type="FontFile" uid="uid://c62h7kico1bqx" path="res://Assets/KWL Data 1088/kwl-data-1088.ttf" id="7_od3ui"]
+[ext_resource type="Texture2D" uid="uid://bhkd53pnxh1bb" path="res://Assets/EmptySlot.png" id="7_vtle1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hvfyp"]
+radius = 0.2
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_l8h54"]
+radius = 0.2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_od3ui"]
+size = Vector2(1, 1)
+orientation = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l8h54"]
+bg_color = Color(0.29219002, 0.29219005, 0.29218993, 0.38039216)
+
+[sub_resource type="Gradient" id="Gradient_od3ui"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.8896104, 0.9350649, 1)
+colors = PackedColorArray(0.16217166, 0.6138183, 0.6666082, 1, 0.36048222, 0.13093984, 0.8441742, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_00tjw"]
+gradient = SubResource("Gradient_od3ui")
+width = 854
+height = 480
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_00tjw"]
+offsets = PackedFloat32Array(0, 0.039772727, 0.10795455, 0.19318181, 0.26704547, 0.32670453, 0.39772728, 0.50284094, 0.67897725, 0.8181818, 1)
+colors = PackedColorArray(0.5759761, 0, 0.09631752, 1, 0.524736, 0.057411693, 0.14970271, 1, 0.46143946, 0.12833202, 0.21564913, 1, 0.41580433, 0.17946368, 0.26319474, 1, 0.37605762, 0.22399771, 0.30460545, 1, 0.33407453, 0.2710375, 0.34834614, 1, 0.29880872, 0.3105509, 0.38508832, 1, 0.2659064, 0.34741616, 0.4193681, 1, 0.26209086, 0.43159318, 0.45599106, 1, 0.26003247, 0.47700447, 0.47574818, 1, 0.25791255, 0.5237732, 0.4960959, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_x3vf3"]
+gradient = SubResource("Gradient_00tjw")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_apopc"]
+colors = PackedColorArray(0, 0, 0, 1, 0.012617188, 0.012617188, 0.012617188, 0)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_5htga"]
+noise_type = 2
+frequency = 0.0295
+cellular_return_type = 4
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_p5o4e"]
+width = 854
+height = 480
+noise = SubResource("FastNoiseLite_5htga")
+color_ramp = SubResource("Gradient_apopc")
+
+[sub_resource type="Animation" id="Animation_dkpta"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer2:texture:noise:cellular_jitter")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_gu6f8"]
+resource_name = "Win"
+length = 5.0
+loop_mode = 2
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer2:texture:noise:cellular_jitter")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 3, 3, 0),
+"points": PackedFloat32Array(0.9, -0.25, 0, 0.9, 0.48636353, 1.8, -0.29999995, 0.046969652, 0.29999995, -0.046969652, 1.5, -0.70000005, -1.0378785, 0.70000005, 1.0378785, 2, -0.7666669, -2.0530303, 0, 0),
+"times": PackedFloat32Array(0, 1.5333333, 2.8666666, 5)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lfmf2"]
+_data = {
+&"RESET": SubResource("Animation_dkpta"),
+&"Win": SubResource("Animation_gu6f8")
+}
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_l8h54")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_hvfyp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_l8h54")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5999999, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+fov = 50.0
+size = 0.12
+
+[node name="Scanner" type="MeshInstance3D" parent="Head"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+material_override = ExtResource("2_fhl08")
+mesh = SubResource("PlaneMesh_od3ui")
+
+[node name="RayInteractive" type="RayCast3D" parent="Head"]
+unique_name_in_owner = true
+target_position = Vector3(0, 0, -2)
+collide_with_areas = true
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("2_btcbx")
+
+[node name="PauseMenu" type="Control" parent="UI"]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_4ntmi")
+
+[node name="Panel" type="PanelContainer" parent="UI/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_l8h54")
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/PauseMenu/Panel"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/PauseMenu/Panel/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PauseMenu/Panel/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 229
+
+[node name="Label" type="Label" parent="UI/PauseMenu/Panel/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 66
+text = "Pause"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PauseMenu/Panel/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="UI/PauseMenu/Panel/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continue"
+
+[node name="ExitButton" type="Button" parent="UI/PauseMenu/Panel/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Exit"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UI/PauseMenu/Panel/PanelContainer/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/PauseMenu/Panel/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+text = "volume"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="UI/PauseMenu/Panel/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+text = "sensitive"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="ContainerInsrument" type="VBoxContainer" parent="UI/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="ScannerCharge" type="Label" parent="UI/MarginContainer/ContainerInsrument"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "100"
+horizontal_alignment = 1
+
+[node name="CollectionsPanel" type="Control" parent="UI"]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_k53q1")
+
+[node name="Panel" type="TextureRect" parent="UI/CollectionsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_00tjw")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/CollectionsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 42
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/CollectionsPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="UI/CollectionsPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.6509804, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_od3ui")
+theme_override_font_sizes/font_size = 64
+text = "Collection"
+horizontal_alignment = 1
+
+[node name="CollectionContainer" type="GridContainer" parent="UI/CollectionsPanel/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+columns = 4
+
+[node name="TextureRect" type="TextureRect" parent="UI/CollectionsPanel/MarginContainer/VBoxContainer/CollectionContainer"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+texture = ExtResource("7_vtle1")
+
+[node name="TextureRect2" type="TextureRect" parent="UI/CollectionsPanel/MarginContainer/VBoxContainer/CollectionContainer"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+texture = ExtResource("7_vtle1")
+
+[node name="TextureRect3" type="TextureRect" parent="UI/CollectionsPanel/MarginContainer/VBoxContainer/CollectionContainer"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+texture = ExtResource("7_vtle1")
+
+[node name="TextureRect4" type="TextureRect" parent="UI/CollectionsPanel/MarginContainer/VBoxContainer/CollectionContainer"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+texture = ExtResource("7_vtle1")
+
+[node name="TextureRect5" type="TextureRect" parent="UI/CollectionsPanel/MarginContainer/VBoxContainer/CollectionContainer"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+texture = ExtResource("7_vtle1")
+
+[node name="TextureRect6" type="TextureRect" parent="UI/CollectionsPanel/MarginContainer/VBoxContainer/CollectionContainer"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+texture = ExtResource("7_vtle1")
+
+[node name="TextureRect7" type="TextureRect" parent="UI/CollectionsPanel/MarginContainer/VBoxContainer/CollectionContainer"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+texture = ExtResource("7_vtle1")
+
+[node name="TextureRect8" type="TextureRect" parent="UI/CollectionsPanel/MarginContainer/VBoxContainer/CollectionContainer"]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+texture = ExtResource("7_vtle1")
+
+[node name="Info" type="PanelContainer" parent="UI/CollectionsPanel"]
+visible = false
+layout_mode = 0
+offset_right = 87.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="Info" type="VBoxContainer" parent="UI/CollectionsPanel/Info"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="InfoNameLabel" type="Label" parent="UI/CollectionsPanel/Info/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(3.122905, 0.57515705, 2.2331352, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_od3ui")
+theme_override_font_sizes/font_size = 24
+text = "Name"
+horizontal_alignment = 1
+
+[node name="InfoDescriptionLabel" type="Label" parent="UI/CollectionsPanel/Info/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.356989, 0.70548344, 0.7846866, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_od3ui")
+theme_override_font_sizes/font_size = 24
+text = "Description"
+
+[node name="HUD" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TakeLabel" type="Label" parent="UI/HUD"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_od3ui")
+theme_override_font_sizes/font_size = 30
+text = "Record"
+
+[node name="WinPanel" type="Control" parent="UI"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="TextureRect" parent="UI/WinPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_x3vf3")
+
+[node name="PanelContainer2" type="TextureRect" parent="UI/WinPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("NoiseTexture2D_p5o4e")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/WinPanel"]
+libraries = {
+&"": SubResource("AnimationLibrary_lfmf2")
+}
+autoplay = "Win"
+
+[node name="Label" type="Label" parent="UI/WinPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.42646003, 0, 0.9952966, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_od3ui")
+theme_override_font_sizes/font_size = 64
+text = "Thanks for playing"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="UI/PauseMenu/Panel/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/ContinueButton" to="UI/PauseMenu" method="_on_continue_button_pressed"]
+[connection signal="pressed" from="UI/PauseMenu/Panel/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/ExitButton" to="UI/PauseMenu" method="_on_exit_button_pressed"]
